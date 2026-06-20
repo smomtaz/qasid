@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light">
+<title>Hajj &amp; 'Umrah Companion</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Source+Serif+4:opsz,ital,wght@8..60,0,400;8..60,0,500;8..60,0,600;8..60,0,700;8..60,1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    color-scheme: light;
+    --paper:#FFFFFF;
+    --paper-deep:#F4F1E8;
+    --paper-edge:#E2DCC8;
+    --ink:#1A1612;
+    --ink-soft:#3D3528;
+    --ink-faint:#5B5040;
+    --green:#1E5641;
+    --green-deep2:#0F3D2E;
+    --green-soft:#E3EFE9;
+    --gold:#8A5A12;
+    --gold-deep:#6B4A10;
+    --gold-soft:#FBF1DC;
+    --maroon:#8B2E2E;
+    --maroon-soft:#FAE6E4;
+    --teal:#1F6363;
+    --teal-soft:#E3F1F1;
+    --ochre:#5A4A2E;
+    --ochre-soft:#F4ECD9;
+    --rule: rgba(26,22,18,.18);
+    --shadow: 0 10px 30px rgba(20,16,8,.12);
+  }
+  html{ background:#FFFFFF !important; color-scheme: light !important; }
+  body{ background:#FFFFFF !important; }
+  @media (prefers-color-scheme: dark){ html, body{ background:#FFFFFF !important; } }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0; background:var(--paper); color:var(--ink);
+    font-family:'Source Serif 4', Georgia, 'Times New Roman', serif;
+    font-size:17px; line-height:1.65; -webkit-font-smoothing:antialiased;
+  }
+  h1,h2{ font-family:'Cormorant Garamond', serif; color:var(--green-deep2); font-weight:700; margin:0; }
+  a{ color:var(--green-deep2); }
+
+  main{ max-width:920px; margin:0 auto; padding:0 1.4rem 4rem; }
+
+  .frontispiece{ max-width:760px; margin:0 auto; padding:3.4rem 1rem 2rem; text-align:center; }
+  .ornament-rule{
+    height:14px; margin:0 auto 1.6rem; max-width:340px;
+    background-image: repeating-linear-gradient(135deg, var(--gold) 0 3px, transparent 3px 14px),
+                       repeating-linear-gradient(45deg, var(--gold) 0 3px, transparent 3px 14px);
+    background-position: left top, left bottom; background-repeat:repeat-x; background-size:14px 7px; opacity:.85;
+  }
+  .bismillah{ font-family:'Amiri', serif; font-size:2.4rem; direction:rtl; color:var(--green-deep2); margin:.2rem 0 .35rem; }
+  .bismillah-en{ font-style:italic; color:var(--ink-soft); font-size:.98rem; margin-bottom:1.4rem; }
+  .frontispiece h1{ font-size:2.5rem; margin:.2rem 0 .4rem; line-height:1.12; }
+  .frontispiece .subtitle{ font-size:1.1rem; font-style:italic; color:var(--ink-soft); max-width:580px; margin:.6rem auto 1.2rem; line-height:1.55; }
+  .byline{ margin-top:.8rem; }
+  .byline .name{ font-weight:700; font-size:1rem; }
+  .byline .role{ color:var(--ink-soft); font-size:.88rem; font-style:italic; }
+
+  .cards{
+    display:grid; grid-template-columns:1fr 1fr; gap:1.1rem;
+    max-width:880px; margin:2.4rem auto 0;
+  }
+  @media (max-width:720px){ .cards{ grid-template-columns:1fr; } }
+
+  .card{
+    display:flex; flex-direction:column; gap:.6rem;
+    background:var(--paper); border:1px solid var(--paper-edge); border-radius:16px;
+    padding:1.5rem 1.5rem 1.4rem; box-shadow:var(--shadow);
+    text-decoration:none; color:var(--ink);
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .card:hover{ transform:translateY(-3px); box-shadow:0 16px 36px rgba(20,16,8,.16); }
+
+  .card-top{ display:flex; align-items:center; justify-content:space-between; gap:.7rem; }
+  .card-num{
+    font-family:'Cormorant Garamond',serif; font-weight:700; font-size:1.4rem; color:var(--gold-deep);
+    border:1.5px solid var(--gold); border-radius:50%; width:2.1rem; height:2.1rem; flex:0 0 auto;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .status{
+    font-size:.72rem; font-weight:700; padding:.2rem .6rem; border-radius:999px; white-space:nowrap;
+  }
+  .status.ready{ background:var(--green-deep2); color:#fff; }
+  .status.progress{ background:var(--ochre); color:#fff; }
+
+  .card h2{ font-size:1.3rem; line-height:1.2; }
+  .card p{ font-size:.92rem; color:var(--ink-soft); line-height:1.55; margin:0; }
+  .card .go{ margin-top:.3rem; font-size:.85rem; font-weight:600; color:var(--green-deep2); }
+  .card .go::after{ content:" →"; }
+
+  .note{
+    max-width:760px; margin:2.6rem auto 0; padding:1rem 1.3rem; background:var(--paper-deep);
+    border:1px solid var(--paper-edge); border-radius:12px; font-size:.88rem; color:var(--ink-soft);
+    line-height:1.6; text-align:center;
+  }
+
+  footer{
+    border-top:1px solid var(--rule); padding:2.2rem 1.6rem 3rem; text-align:center;
+    color:var(--ink-faint); font-size:.82rem; max-width:760px; margin:2.6rem auto 0;
+  }
+</style>
+</head>
+<body>
+
+<main>
+  <header class="frontispiece">
+    <div class="ornament-rule"></div>
+    <p class="bismillah" lang="ar" dir="rtl">بسم الله الرحمن الرحيم</p>
+    <p class="bismillah-en">In the Name of Allaah the Most Merciful the Most Beneficent</p>
+    <h1>Hajj &amp; 'Umrah Companion</h1>
+    <p class="subtitle">A four-part guide for the rites of <em>Hajj</em> and <em>'Umrah</em> — rulings, steps, the Qur'anic and prophetic foundation, and du'a — built around Sheikh Ghassan Al-Barqawi's <em>Hajj and 'Umrah Made Easy</em>.</p>
+    <div class="byline">
+      <div class="role">Resident Imam, Islamic Society of Mobile, Alabama, USA</div>
+    </div>
+    <div class="ornament-rule"></div>
+  </header>
+
+  <nav class="cards">
+    <a class="card" href="Hajj_And_Umrah_Made_Easy.html">
+      <div class="card-top">
+        <span class="card-num">1</span>
+        <span class="status ready">Complete</span>
+      </div>
+      <h2>Rulings at a Glance</h2>
+      <p>All 48 rulings of Hajj and 'Umrah from Sheikh Al-Barqawi's text, reformatted for readability with a Must / Must&nbsp;not / Recommended / Sunnah / Should key.</p>
+      <span class="go">Open page</span>
+    </a>
+
+    <a class="card" href="Hajj_Umrah_Detailed_Steps.html">
+      <div class="card-top">
+        <span class="card-num">2</span>
+        <span class="status progress">Template ready</span>
+      </div>
+      <h2>Detailed Steps</h2>
+      <p>A practical, action-by-action walkthrough for each stage of the journey, to use alongside the rulings on Page 1.</p>
+      <span class="go">Open page</span>
+    </a>
+
+    <a class="card" href="Hajj_Umrah_Hadith_Quran_Tafsir.html">
+      <div class="card-top">
+        <span class="card-num">3</span>
+        <span class="status progress">Qur'an section ready</span>
+      </div>
+      <h2>Hadith &amp; Qur'an with Tafsir</h2>
+      <p>34 Qur'anic verses on Hajj in Uthmani script, grouped by theme, word-by-word tappable, with space for tafsir, your reflections, and hadith still to add.</p>
+      <span class="go">Open page</span>
+    </a>
+
+    <a class="card" href="Hajj_Umrah_Dua.html">
+      <div class="card-top">
+        <span class="card-num">4</span>
+        <span class="status progress">Template ready</span>
+      </div>
+      <h2>Du'a Companion</h2>
+      <p>Supplications for each stage of the journey, in Arabic, transliteration, and translation.</p>
+      <span class="go">Open page</span>
+    </a>
+  </nav>
+
+  <p class="note">Keep all five files (this homepage plus the four pages) in the same folder — they link to each other by filename, and each page is otherwise fully self-contained.</p>
+
+  <footer>Hajj &amp; 'Umrah Companion — built around Ghassan Al-Barqawi's <em>Hajj and Umrah Made Easy</em>. Reformatted for readability; original wording unchanged.</footer>
+</main>
+
+</body>
+</html>
